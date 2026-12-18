@@ -1,0 +1,22 @@
+{
+  "varieties":{
+    "Mây Sớm":{"seconds":120,"grams":2000,"window":180,"seed":0},
+    "Ngọc Sương":{"seconds":150,"grams":1500,"window":75,"seed":6000},
+    "Đồi Đỏ":{"seconds":105,"grams":2500,"window":150,"seed":4500}
+  },
+  "methods":[
+    {"name":"Hái chọn búp","seconds":3.5,"percent":80,"skill":100},
+    {"name":"Một tôm hai lá","seconds":2,"percent":100,"skill":75},
+    {"name":"Cắt bằng kéo","seconds":1.2,"percent":120,"skill":35}
+  ],
+  "health":80,"process":80,"tender_decay_seconds":180,
+  "prices":{"C":75,"B":100,"A":120,"S":150},
+  "season_days":7,"seasons":["Xuân","Hạ","Thu","Đông"],
+  "weather":["Quang","Mưa","Nắng gắt"],"chances":[[60,35],[35,20],[55,30],[75,20]],
+  "sessions":[[0,390],[450,750]],
+  "homes":{
+    "lanh":{"name":"Bà Lành","variety":"Ngọc Sương","method":0,"min":16000,"qty":1,"beds":2,"start":0,"close":680,"cost":9000},
+    "phuc":{"name":"Anh Phúc","variety":"Đồi Đỏ","method":2,"min":11000,"qty":2000,"beds":2,"start":12,"close":730,"cost":16000},
+    "binh":{"name":"Chú Bình","variety":"Mây Sớm","method":2,"min":13000,"qty":1,"beds":1,"start":25,"close":710,"cost":7000}
+  }
+}
