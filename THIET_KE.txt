@@ -1,0 +1,256 @@
+ĐẾ CHẾ TRÀ VIỆT
+Từ một gùi búp chè đến tập đoàn ẩm thực và đồ uống
+Bạn là đội ngũ phát triển game gồm đạo diễn sáng tạo, nhà thiết kế hệ thống kinh tế, lập trình viên gameplay, họa sĩ môi trường 3D, chuyên gia giao diện và kiểm thử viên. Hãy biến bản mô tả này thành một game có thể chơi, phát triển theo từng mốc và giữ được tiến trình cũ khi mở rộng.
+
+Lệnh mặc định khi nhận tài liệu này — Đọc toàn bộ để nắm hướng phát triển. Nếu tôi chưa chỉ định mốc, hãy thực hiện Mốc 1 ngay trong dự án. Khi tôi chỉ định mốc khác, ưu tiên lệnh đó, kiểm tra phần đã có rồi bổ sung phần còn thiếu. Mỗi lần làm xong một mốc phải có một phiên bản chơi được. Các phần mô tả về tương lai là định hướng để thiết kế dữ liệu và mở rộng sau này.
+
+Nếu được phép thao tác trong dự án, hãy trực tiếp tạo, sửa, chạy và kiểm tra các tệp cần thiết. Nếu chỉ có thể trả lời bằng văn bản, cung cấp cấu trúc thư mục, mã nguồn đầy đủ theo từng tệp và hướng dẫn chạy cho mốc hiện tại. Nếu có giới hạn dung lượng, hãy hoàn tất một vòng chơi nhỏ hoạt động trọn vẹn rồi ghi rõ phần còn thiếu. Không tuyên bố đã chạy thử khi chưa thực sự chạy.
+1. Trải nghiệm cốt lõi
+Mở đầu lúc 5 giờ 30 sáng ở một làng chè hư cấu tên Mây Ngàn. Sương còn đọng giữa hai luống chè, phía xa là chợ sớm bên cầu gỗ. Nhân vật đeo gùi, có một mảnh vườn nhỏ và ít tiền dành dụm. Bà Hạnh ở đầu dốc đang đợi chuyến chè đầu tiên. Trong 30 giây đầu, người chơi đã có thể bước vào luống, thấy búp non, đưa tay hái và nghe tiếng lá chạm đáy gùi.
+
+Nhiều năm sau, họ có thể ngồi trong văn phòng điều phối hàng chục vùng trồng, hàng trăm cửa hàng và nhiều thương hiệu. Bất cứ lúc nào họ cũng có thể trở về đúng mảnh vườn ấy, tự tay hái một mẻ chè đặc biệt rồi mang ra quán đầu tiên pha cho một vị khách quen.
+
+Giữ ba lời hứa với người chơi.
+- Đôi tay có giá trị. Người chơi điều khiển nhân vật đi lại, mang hàng, dùng công cụ, lái xe và vận hành máy. Kỹ năng thủ công mở ra các mẻ đặc sản có cá tính riêng.
+- Đồng tiền làm thay đổi cảnh vật. Sau một lần tái đầu tư, người chơi thấy đường ống chạy qua vườn, nghe máy sao quay, thấy xe đến lấy hàng hoặc nhìn nhân viên mở cửa quán.
+- Mỗi ly trà có một câu chuyện. Khi chọn một ly trà ở cửa hàng, có thể lần theo lô hàng về tới đồi chè, người hái, người sao và ngày sản xuất. Một lô ngon có thể trở thành sản phẩm chủ lực. Một lô kém có thể khiến nhiều chi nhánh cùng bị khách phàn nàn.
+Tên, địa danh, doanh nghiệp và nhân vật đều là sáng tạo riêng. Bối cảnh lấy cảm hứng từ nông thôn và đô thị Việt Nam. Công thức, giá, lịch mùa vụ và tốc độ sinh trưởng bên dưới là thông số mô phỏng phục vụ cân bằng game, không dùng làm hướng dẫn sản xuất thực tế.
+2. Hình thức và điều khiển
+- Game PC chơi đơn ngoại tuyến, giao diện và hội thoại tiếng Việt có dấu. Khi dự án đã có nền tảng, giữ công nghệ tương thích. Với dự án trống, mặc định dùng Godot 4, GDScript và 3D cách điệu. Nếu môi trường chỉ hỗ trợ trình duyệt, dùng TypeScript và Three.js hoặc thư viện 3D có sẵn. Ghi rõ lựa chọn.
+- Camera sau vai có thể xoay, thu phóng, tránh xuyên tường. Khi xây dựng, nâng camera lên cao, hiển thị lưới, phạm vi tưới và lối đi. Khi mở rộng sang nhiều vùng, thêm bản đồ chiến lược. Có thể trở lại vị trí nhân vật bằng một thao tác.
+- WASD di chuyển, Shift chạy, chuột xoay nhìn, E tương tác, giữ chuột trái để dùng công cụ liên tục, 1–5 đổi dụng cụ, Tab mở gùi, B xây dựng, M bản đồ, Esc quay lại hoặc tạm dừng. Cho đổi phím. Khi mở bảng giao dịch, khóa điều khiển nhân vật và tránh bấm xuyên giao diện.
+- Màu chủ đạo là xanh búp non, xanh rêu, đất đỏ, gỗ nâu và vàng nắng. Đồi chè uốn theo địa hình. Dùng dấu hiệu thị giác khác nhau cho búp non, lá già, luống khô và luống vừa hái. Bảo đảm người khó phân biệt màu vẫn đọc được trạng thái qua hình dáng và biểu tượng.
+- Mỗi nâng cấp có phản hồi riêng. Gùi đầy dần, bụi chè thưa búp sau khi hái, nền đất sẫm khi tưới, chảo sao bốc hơi, bao hàng xếp trên kệ, xe tải mở thùng khi giao. Âm thanh có lớp gần và xa. Cho phép giảm rung camera, tắt hiệu ứng chớp, chuyển thao tác giữ thành bấm một lần.
+- Bản đầu dùng mô hình đơn giản có tỷ lệ, ánh sáng và màu sắc nhất quán. Ưu tiên cảm giác hái, tưới, mang hàng và bán hàng. Không để người chơi điều hành toàn bộ nông trại từ một màn hình đầy nút bấm.
+3. Mười lăm phút đầu tiên
+Thời gian dự kiến	Điều người chơi làm	Điều họ nhận ra
+0–1 phút	Đến luống có búp sáng màu, hái thử và mở gùi	Búp biến mất trên cây, khối lượng trong gùi tăng
+1–3 phút	Hái đủ một gùi, theo con đường xuống cân chè và bán	Phiếu cân ghi số kg, đơn giá và số tiền vừa nhận
+3–5 phút	Tưới một luống, lấy nước ở giếng, so sánh với luống khô	Độ ẩm ảnh hưởng thời điểm có thể hái lại
+5–8 phút	Hoàn tất vụ đầu, lựa chọn mua béc tưới hoặc bộ sao sấy	Một lựa chọn tiết kiệm công, lựa chọn kia tăng giá trị mỗi kg
+8–12 phút	Thu vụ tiếp, chạy thử công trình, bán sản phẩm	Tự động hóa và chế biến giải quyết hai vấn đề khác nhau
+12–15 phút	Mua thiết bị còn lại hoặc mở thêm đất, xem sổ cuối ngày	Người chơi đã tự chọn được kế hoạch phát triển tiếp theo
+Mục tiêu thời gian dùng để thử nhịp chơi. Trong bản đầu, cho phép chốt sổ sớm khi người chơi đã hoàn thành hai vụ. Nếu sang ngày mới khi máy đang chạy, giữ đúng thời gian mô phỏng đã trôi qua. Người chơi có thể bỏ qua hướng dẫn, đi chợ trước, tích trữ, đổi ý hoặc chăm cây theo thứ tự riêng. Dạy qua hành động. Chỉ hiện một gợi ý ngắn tại một thời điểm.
+
+Ba câu thoại mẫu của bà Hạnh, dùng khi có đúng ngữ cảnh.
+- “Gùi còn nhẹ thế kia, cháu thử hái luống sát bờ giếng xem.”
+- “Sáu cân tròn. Cô gửi cháu sáu mươi nghìn. Chiều cô còn cân chuyến nữa đấy.”
+- “Chè cháu tự sao à? Để cô pha một ấm, mời mấy bác ngoài chợ thử xem.”
+4. Vòng chơi và lựa chọn có ý nghĩa
+Từng phút — Quan sát búp và độ ẩm → chọn cách hái → đưa hàng vào gùi → cân bán hoặc đưa về xưởng → nhận tiền và phản hồi chất lượng.
+
+Từng ngày — Xem dự báo và đơn hàng → phân công người, nước, máy và xe → xử lý việc gấp → chốt sổ → đầu tư cho ngày mai.
+
+Từng mùa — Chọn giống, ký hợp đồng, thử sản phẩm, dự hội chợ, phân bổ công suất và quyết định lấy lợi nhuận hay mở rộng.
+
+Nhiều năm — Xây vùng nguyên liệu → liên kết hộ dân → phát triển nhà máy → xây thương hiệu → mở chuỗi bán lẻ → điều hành tập đoàn đa ngành.
+
+Luôn tạo ít nhất hai cách giải quyết một vấn đề. Ví dụ, mưa sắp tới và còn nửa đồi chưa hái. Người chơi có thể thuê thêm người để giữ chất lượng, dùng máy để kịp sản lượng, hoặc giữ lại phần búp đẹp cho đơn hàng ngày mai và chấp nhận rủi ro. Giao diện phải cho biết dự báo thời gian, chi phí và điều có thể mất trước khi xác nhận.
+5. Thông số bắt buộc cho bản chơi đầu tiên
+Dùng một tệp dữ liệu cân bằng riêng. Mọi khoản tiền là số nguyên VND, khối lượng lưu theo gam, giao diện hiện g hoặc kg phù hợp.
+Thành phần	Giá trị ban đầu
+Vốn	40.000 đ, không phát sinh tiền thuê hay nợ trong phần hướng dẫn
+Vườn	6 luống đã đến lứa, 2 kg mỗi luống, tổng 12 kg
+Gùi	6 kg, đủ mang 3 luống mỗi chuyến
+Giếng và bình	Lấy nước miễn phí, một bình tưới được 3 luống
+Thu hoạch	Giữ 2 giây mỗi luống, thả sớm thì không mất búp, không nhận trùng
+Tái sinh	Sau thu hoạch, luống cần một lượt tưới rồi sinh trưởng trong 120 giây mô phỏng. Luống đủ nước không cần tưới lại trong cùng chu kỳ
+Bán chè tươi	10.000 đ/kg, thu mua không giới hạn ở phần hướng dẫn
+Bộ tưới	120.000 đ, nối với giếng, phục vụ tối đa 3 luống trong vùng, tự tưới lại sau khi hái
+Bộ sao sấy nhỏ	100.000 đ, nhận 4 kg chè tươi và 12.000 đ chi phí mỗi mẻ, chạy 45 giây, cho 8 gói trà xanh 100 g
+Bán trà gói	10.000 đ/gói, bán lẻ từng gói hoặc bán hết
+Mảnh đất liền kề	180.000 đ, mở 3 luống cần tưới để bắt đầu lứa đầu tiên
+Thời gian	1 ngày dài 18 phút thực khi để tốc độ 1×. Tạm dừng trong menu, không làm hỏng hàng ở bản đầu
+Bài toán kiểm tra cân bằng. Bán hết vụ đầu thu 120.000 đ. Cộng vốn có 160.000 đ. Mua bộ tưới còn 40.000 đ hoặc mua bộ sao sấy còn 60.000 đ. Với 4 kg vụ sau, bán tươi thu 40.000 đ. Chế biến thu 80.000 đ, trừ 12.000 đ còn 68.000 đ trước chi phí trồng. Giá trị tăng thêm là 28.000 đ/mẻ. Sau 4 mẻ, phần tăng thêm vượt giá máy. Đổi lại, người chơi phải giữ đủ nguyên liệu, vốn và thời gian. Chưa được cộng giá trị hàng tồn vào tiền mặt.
+
+Đặt quầy cân đủ gần để mỗi chuyến đi bộ một chiều khoảng 15–25 giây. Cho phép đi tham quan, tưới, bán hoặc xây trong khi máy chạy. Nếu gùi không đủ chỗ, máy giữ thành phẩm an toàn ở khay. Nếu tiêu hết tiền, người chơi luôn còn cách tưới tay, hái và bán tươi để hồi vốn.
+6. Canh tác chuyên sâu sau bản đầu
+Mỗi luống lưu giống, tuổi cây, tình trạng búp, độ ẩm, dinh dưỡng, sức khỏe, lịch cắt tỉa, người phụ trách và thời điểm thu gần nhất. Chè là cây lâu năm trong mô phỏng. Hái xong thì chờ lứa búp tiếp theo, chỉ trồng lại khi người chơi muốn thay giống hoặc cải tạo vườn.
+Giống hư cấu	Đặc tính	Chiến lược phù hợp
+Mây Sớm	Búp đều, dễ chăm	Vườn khởi đầu và hợp đồng ổn định
+Ngọc Sương	Cửa sổ hái ngắn, hương cao	Hái chọn, trà quà tặng
+Đồi Đỏ	Khỏe, nhiều lá, thích hợp lô lớn	Trà đen và trà pha chế
+Lam Vân	Hương hoa mạnh khi chế biến đúng	Ô long, quán trà chuyên biệt
+Bạch Đỉnh	Ít búp, giá trị cao, cần vùng mát	Trà trắng phiên bản giới hạn
+Lục Diệp	Màu đẹp khi được che sáng phù hợp	Bột trà và nguyên liệu bánh
+Cho phép chọn hái búp non, hái một tôm hai lá, cắt bằng kéo hoặc thu hoạch cơ giới. Hái chọn mất nhiều thời gian, cho ít nguyên liệu hạng cao. Máy cắt nhanh và cần lối vào, nhiên liệu, bảo dưỡng. Cho người chơi chia đồi thành khu đặc sản và khu sản lượng. Cây gặp hạn chậm ra búp. Đất úng cần thoát nước. Dự báo thời tiết, lịch mùa và dấu hiệu trên lá giúp người chơi phòng ngừa trước khi thiệt hại.
+
+Từ Mốc 2, tạo điểm chất lượng 0–100 với trọng số gợi ý 25% sức khỏe cây, 25% đúng độ non, 20% kỹ thuật hái, 15% độ tươi khi vào xưởng, 15% kỹ thuật chế biến. Khi bán tươi, loại bỏ phần chế biến và chuẩn hóa lại trọng số. Hạng S từ 90, A từ 75, B từ 55, C dưới 55. Hiển thị yếu tố làm giảm điểm và việc có thể cải thiện. Không cho trộn một ít lá hạng S để biến cả kho hạng C thành S.
+
+Thêm chế độ thư giãn, tiêu chuẩn và thử thách. Thư giãn cho phép dừng thời gian khi lập kế hoạch và giảm hư hao. Thử thách áp dụng hợp đồng chặt hơn, máy hỏng và nhu cầu biến động. Không thay đổi luật giữa chừng mà không thông báo.
+7. Dân làng, hộ sản xuất và người lao động
+Mỗi hộ là một đơn vị kinh tế độc lập. Họ có ruộng, lịch làm việc, phương pháp canh tác, tồn kho, nhu cầu tiền, ngưỡng chấp nhận giá và quan hệ với người chơi. Họ tự mua vật tư, thu hoạch, chọn bán cho người chơi, thương lái hoặc hợp tác xã. Khi có vốn, họ có thể tự mua máy, thuê người, mở xưởng hoặc trở thành đối thủ cung cấp hàng cho cùng một chuỗi quán.
+Hộ dân	Họ làm gì khác biệt	Điều họ cần	Cơ hội cho người chơi
+Bà Lành	Hái búp bằng tay lúc sáng sớm, giữ lô riêng	Cam kết giá tối thiểu	Trà quà tặng có tên người trồng
+Anh Phúc	Dùng máy cắt và gom hàng theo xe	Đường rộng và lịch lấy đúng giờ	Hợp đồng số lượng lớn cho trà đóng chai
+Chị Mai	Trồng hoa nhài xen các khu vườn nhỏ	Kho mát và đầu ra theo mùa	Hợp tác làm trà nhài
+Chú Bình	Canh tác trên dốc, tưới tiết kiệm	Chia sẻ chi phí bể nước	Cùng xây trạm tưới cho cả xóm
+Gia đình An	Trồng đào, chanh và quất	Thu mua quả lệch cỡ còn đạt yêu cầu	Nguồn nguyên liệu trà trái cây
+Cô Huyền	Có xưởng sao thủ công, ít vốn mua lá	Thuê gia công đều đặn	Chế biến khi xưởng mình quá tải
+Anh Khoa	Trồng cà phê, tự rang thử lô nhỏ	Kênh bán trong thành phố	Mở thêm thương hiệu cà phê
+Nhà Vy	Nuôi bò sữa, giao hàng mỗi sáng	Xe lạnh và đơn đều	Đồ uống sữa tươi, kem và bánh
+Quyết định của hộ dân. Mỗi buổi sáng, hộ xem dự báo thu hoạch, tiền cần chi và đơn đang có. Khi nhận nhiều đề nghị, so sánh tiền thực nhận sau phí xe, thời hạn thanh toán, độ tin cậy của người mua và rủi ro hỏng hàng. Một hộ thiếu tiền có thể chọn trả ngay với giá thấp hơn. Hộ từng bị hủy đơn có thể yêu cầu đặt cọc. Hiển thị lý do nhận hoặc từ chối trong hội thoại.
+
+Bốn cách hợp tác. Mua đứt một lô, ký bao tiêu theo mùa, cho thuê máy hoặc cùng góp vốn vào công trình dùng chung. Hợp đồng ghi rõ hạng tối thiểu, khối lượng, đơn giá, thời gian giao, bên chịu phí xe, quyền thương lượng lại và mức bồi thường tối đa. Đơn hàng của người chơi cũng tuân theo các cam kết đó.
+
+Nhân viên. Tách nhân viên hưởng lương khỏi hộ kinh doanh độc lập. Mỗi nhân viên có tay nghề, sở thích nghề nghiệp, tốc độ, độ chính xác, sức bền, mức lương và lịch nghỉ. Có thợ hái, kỹ thuật viên tưới, thợ sao, thợ máy, tài xế, thủ kho, nhân viên pha chế, quản lý cửa hàng và giám đốc vùng. Có thể đào tạo qua công việc, cử đi học hoặc ghép với người có kinh nghiệm.
+
+Phân quyền. Cho người chơi đặt quy tắc bằng câu đơn giản như “Nếu kho còn dưới 20 kg lá hạng A, mua tối đa 40 kg từ bà Lành với giá trần đã đặt”. Quản lý chỉ được chi trong ngân sách. Khi thiếu tiền, đường tắc hoặc kho đầy, hiển thị nguyên nhân, ảnh hưởng và thao tác xử lý. Cho phép người chơi tiếp quản bất kỳ việc nào giữa ca, giữ nguyên tiến độ hợp lệ.
+8. Xây dựng nông trại và nhà máy
+Ở chế độ xây dựng, cho xem mô hình mờ, xoay, chi phí, lối vào, vùng phục vụ, yêu cầu nền, nước và điện. Kiểm tra chồng lấn, đất chưa sở hữu, đường bị chắn và khả năng tiếp cận. Xác nhận hợp lệ mới trừ tiền. Hủy trước khi đặt không mất tiền. Khi tháo dỡ, xử lý hàng tồn, nguyên liệu trong máy và phần hoàn trả trước khi xác nhận.
+Hệ thống	Khởi đầu	Trang trại phát triển	Quy mô công nghiệp
+Nguồn nước	Giếng, bình tưới	Bể chứa, máy bơm, ống, béc	Hồ, trạm lọc, cảm biến, tưới theo khu
+Canh tác	Kéo, gùi	Vườn ươm, máy cắt, xe kéo	Máy thu hoạch theo hàng, đội máy lưu động
+Chế biến	Bộ sao sấy nhỏ	Giàn héo, chảo sao, máy vò, tủ sấy	Dây chuyền phân loại, kiểm định, đóng gói
+Bảo quản	Kệ, thùng chứa	Kho khô, kho mát	Trung tâm phân phối nhiều vùng nhiệt độ
+Năng lượng	Nguồn cấp đơn giản	Trạm điện, pin mặt trời	Điều phối tải, lưu điện, thu hồi nhiệt
+Vận chuyển	Đi bộ, xe đẩy	Xe máy chở hàng, xe tải	Đội xe lạnh, kho trung chuyển, cảng xuất
+Dịch vụ	Quầy bán tại vườn	Quán trà, lớp trải nghiệm	Chuỗi cửa hàng, nhượng quyền và du lịch
+Môi trường	Hố ủ lá vụn	Xử lý nước thải, tái dùng phụ phẩm	Hệ thống tuần hoàn và phục hồi nguồn nước
+Khi mở mạng nước, tính lưu lượng theo công suất bơm, lượng nước trong bể và số béc đang chạy. Nếu bơm cấp được 6 béc mà gắn 10 béc, cho phép chia hai ca, nâng bơm hoặc ưu tiên luống đặc sản. Vẽ dòng chảy trên bản đồ và đánh dấu đoạn nghẽn. Làm tương tự với điện, đường vận chuyển và băng tải.
+
+Ví dụ về công suất. Máy sao xử lý 60 kg lá đầu vào mỗi giờ, máy vò tiếp nhận tương đương 40 kg lá đầu vào mỗi giờ, máy sấy tiếp nhận tương đương 30 kg lá đầu vào mỗi giờ. Khi đủ hàng, cả dây chuyền đạt tối đa 30 kg lá đầu vào mỗi giờ. Thêm một máy sấy cùng loại giúp tăng lên 40 kg, lúc này máy vò là giới hạn mới. Giao diện phải chỉ ra điều đó trước khi người chơi mua thêm máy sao.
+9. Từ lá chè đến sản phẩm
+Mốc 1 gộp nhiều công đoạn vào một bộ sao sấy. Khi tách dây chuyền, giữ bộ cũ làm lựa chọn giá rẻ, máy dự phòng hoặc trạm học nghề. Các tuyến sản phẩm là mô phỏng rút gọn và có thể chỉnh bằng dữ liệu.
+Sản phẩm	Các công đoạn trong game	Khách hàng chính
+Trà xanh	Phân loại → diệt men bằng sao → vò → sấy → đóng gói	Chợ, gia đình, cửa hàng đặc sản
+Trà đen	Làm héo → vò → oxy hóa → sấy → phân cỡ	Quán trà sữa, nhà máy đồ uống
+Ô long	Làm héo → đảo và oxy hóa một phần → diệt men → tạo hình → sấy	Quán trà, nhà hàng
+Trà trắng	Hái chọn → làm héo → hong sấy nhẹ → đóng hộp	Khách sưu tầm và quà tặng
+Trà nhài	Trà nền → ướp hoa → tách hoa → sấy hoàn thiện	Du lịch và bán lẻ
+Bột trà xanh	Lá phù hợp → hấp → sấy → tách gân → nghiền	Bánh, kem và đồ uống
+Trà trái cây đóng chai	Chiết trà → phối vị → xử lý theo dây chuyền → đóng chai → kiểm lô	Cửa hàng tiện lợi và siêu thị
+Mỗi công đoạn định nghĩa đầu vào, đầu ra, phụ phẩm, hao hụt, thời gian, công suất, chi phí chạy, độ mòn và ảnh hưởng tới hương, màu, vị chát. Phân biệt khối lượng bốc hơi với phụ phẩm có thể tận dụng. Không sinh thêm nguyên liệu từ việc chia, gộp hoặc chuyển kho.
+
+Chơi thủ công. Khi sao, người chơi điều chỉnh nhiệt và đảo lá theo tiếng lá, lượng hơi và dải nhiệt. Khi vò, cân bằng áp lực và thời gian. Khi sấy, theo dõi độ ẩm đích. Cho lựa chọn vận hành tự động ở chất lượng ổn định. Sau khi làm tốt một mẻ, lưu cấu hình theo giống để dạy thợ. Tránh bắt người chơi lặp lại trò canh thanh trượt với mọi lô.
+
+Mẻ trà mang tên mình. Lô đầu tiên người chơi tự làm được lưu trong sổ kỷ niệm, kể cả khi đã bán hết. Cho đặt tên, tạo nhãn từ họa tiết gốc, ghi người trồng và chọn một bưu thiếp phong cảnh. Sau này có thể tái tạo công thức, trưng bày gói trà đầu tiên trong bảo tàng hoặc tổ chức mùa ra mắt lại sản phẩm.
+10. Thị trường, logistics và tài chính
+Chợ sớm trả ngay, quán địa phương ưu tiên ổn định, siêu thị yêu cầu đủ số lượng và bao bì, khách cao cấp cần nguồn gốc và hương vị, xuất khẩu cần công suất, lịch giao và tiêu chuẩn từng vùng. Mỗi kênh có sức mua hữu hạn sau giai đoạn hướng dẫn.
+- Giá gợi ý bằng giá cơ sở nhân hệ số hạng, mùa, cung cầu và uy tín. Giới hạn từng hệ số trong dữ liệu. Dùng lượng hàng bán được và nhu cầu gần đây để cập nhật dần, tránh giá nhảy cực đoan. Cho xem vì sao giá thay đổi.
+- Tách giá chào mua khỏi giá bán lẻ. Không cho mua rồi bán lại ngay tại cùng một quầy để tạo tiền vô hạn. Hợp đồng đã ký giữ giá theo điều khoản.
+- Mỗi lô theo dõi nơi sản xuất, chủ sở hữu, tuổi hàng, khối lượng, hạng, giá vốn, vị trí, lượng đã giữ cho đơn và lịch sử chuyển đổi. Khi trộn nhiều lô, giữ danh sách lô nguồn và tỷ lệ. Xuất hàng gần hết hạn trước nếu còn đạt yêu cầu.
+- Xe có tải trọng, thời gian đi, chi phí, tài xế và tuyến. Tại một thời điểm, hàng chỉ có thể ở một địa điểm, kể cả trên xe. Có thể gom nhiều đơn chung tuyến và đặt lịch xe lấy hàng hai chiều.
+- Báo cáo theo ngày, mùa, vùng, sản phẩm và công ty. Tách tiền mặt, khoản phải thu, khoản phải trả, tồn kho, doanh thu, giá vốn, chi phí vận hành, mua tài sản và lợi nhuận. Hàng chuyển nội bộ không được tính thành doanh thu hợp nhất.
+- Khi mở tín dụng, cho xem lịch trả, lãi, số dư và rủi ro trước khi vay. Khi thiếu tiền, cho phép nhận việc hái thuê, cho thuê thiết bị, bán hàng tồn, thu hẹp ca hoặc thương lượng lại đơn hàng.
+Tình huống mẫu. Một chuỗi quán đặt 300 gói trà trước cuối tuần, trả 12.000 đ/gói. Xưởng chỉ kịp làm 220 gói. Người chơi có thể thuê cô Huyền làm 80 gói, trả 8.000 đ/gói đã gồm nguyên liệu, hoặc thương lượng giao chậm. Nếu nhận đủ đơn, doanh thu là 3.600.000 đ và chi phí thuê ngoài là 640.000 đ. Cần tính thêm chi phí của 220 gói tự làm cùng phí giao hàng trước khi kết luận lời lỗ.
+11. Từ quán trà đầu tiên tới tập đoàn F&B
+Quán đầu tiên. Người chơi chọn mặt bằng, đặt quầy, bàn, bếp, chỗ chờ và biển hiệu. Trong ngày khai trương, trực tiếp nhận đơn, ủ trà, chọn độ đậm, thêm đá, đóng nắp và giao đúng khách. Khi thuê đủ người, chuyển sang đặt công thức, giá và tiêu chuẩn phục vụ. Cho phép trở lại quầy bất kỳ lúc nào.
+
+Khách có nhu cầu riêng. Học sinh ưu tiên giá và thời gian chờ. Nhân viên văn phòng cần tốc độ vào giờ trưa. Du khách thích hương vị địa phương và bao bì làm quà. Khách thưởng trà quan tâm giống và người làm. Gia đình chú ý không gian và lựa chọn món ăn. Khách có thể bỏ hàng nếu đợi quá lâu, quay lại vì món yêu thích hoặc chuyển sang quán đối thủ.
+
+Sản phẩm đầu tiên để kiểm toán. Một gói 100 g pha được 10 ly trà đào theo định mức trò chơi. Mỗi ly dùng 10 g trà, một phần đào, một phần siro, đá và một bộ ly. Với trà giá vốn 1.000 đ/ly, đào 3.000 đ, siro 1.000 đ, đá 500 đ và bao bì 1.500 đ, tổng biến phí là 7.000 đ. Bán 22.000 đ còn 15.000 đ/ly để trang trải chi phí cố định. Nếu chi phí cố định là 900.000 đ/ngày, cần bán 60 ly để hòa vốn khi không có hao hụt hay chi phí khác. Khi chạy game, dùng đúng giá vốn tồn kho thực tế. Không cố định những số ví dụ này cho mọi vùng.
+
+Mở rộng thực đơn theo ngành.
+Ngành	Sản phẩm mở đầu	Chuỗi cung ứng cần thêm	Quyết định quản trị
+Trà pha chế	Trà đào, trà chanh, trà sữa ô long	Vườn quả, đường, sữa, đá	Tùy chỉnh món hay phục vụ nhanh
+Cà phê	Cà phê sữa, cà phê rang xay	Vùng cà phê, xưởng rang	Rang tại chỗ hay rang tập trung
+Bánh và kem	Bánh trà xanh, kem trà nhài	Bột, trứng, sữa, kho lạnh	Làm tại quán hay giao từ bếp trung tâm
+Đồ uống đóng chai	Trà xanh ít đường, trà trái cây	Chai, nhãn, dây chuyền, đại lý	Đầu tư nhà máy hay thuê gia công
+Nhà hàng	Bữa sáng, cơm phần, món vùng miền	Gạo, rau, nấm, đạm và bếp	Thực đơn địa phương hay chuẩn hóa
+Bán lẻ và quà tặng	Hộp trà, giỏ quà, bộ pha	Bao bì, kho đơn lẻ, giao hàng	Bán theo mùa hay mở cửa hàng quanh năm
+Nhiều thương hiệu. Cho lập thương hiệu bình dân, thương hiệu đặc sản và thương hiệu tiện lợi. Mỗi thương hiệu có tên, biểu trưng, bảng màu, khách mục tiêu, mức giá và lời hứa riêng. Mở hai quán gần nhau có thể chia bớt lượng khách. Một thương hiệu mạnh ở du lịch chưa chắc phù hợp khu công nghiệp.
+
+Điều hành chuỗi. Lựa chọn tự sở hữu, hợp tác góp vốn hoặc nhượng quyền. Cửa hàng tự sở hữu ghi nhận doanh thu bán lẻ và toàn bộ chi phí. Nhượng quyền ghi nhận phí và doanh thu cung ứng theo hợp đồng, theo dõi riêng doanh số toàn hệ thống. Cho kiểm tra chất lượng, đào tạo, đổi nhà cung cấp và thu hồi riêng những lô bị ảnh hưởng.
+
+Tập đoàn. Thành lập công ty con về nông nghiệp, chế biến, vận tải, bán lẻ và dịch vụ ăn uống. Bổ nhiệm giám đốc, cấp ngân sách, đặt mức tồn kho an toàn và giới hạn chi. Được liên doanh, mua cổ phần hoặc đàm phán mua lại đối thủ hư cấu. Trước giao dịch, cho xem tài sản, nợ, hợp đồng đang gánh, nhân sự, độ trùng lặp thị trường và chi phí tích hợp. Đối thủ có thể từ chối hoặc phản đề nghị.
+12. Bản đồ, đối thủ và sự kiện
+Mỗi vùng thêm một bài toán kinh doanh và một lý do để quay lại. Di chuyển xa bằng xe hoặc bản đồ, hiển thị thời gian, chi phí và việc đang diễn ra ở quê nhà.
+Vùng hư cấu	Điều kiện và lợi thế	Thử thách mở vùng
+Mây Ngàn	Làng chè, giếng, chợ sớm, đất rẻ	Hoàn thành mẻ trà mang tên mình
+Thung Sương	Sườn dốc, búp đặc sản, khách du lịch	Tổ chức thu hái và chở hàng xuống dốc
+Đồng Nắng	Trang trại lớn, trái cây, nguồn nước theo mùa	Cùng các hộ xây trạm nước
+Cao Nguyên Đỏ	Cà phê và vùng sữa, đường xa	Tạo tuyến vận chuyển lạnh có lãi
+Phố Bến	Văn phòng, trường học, mặt bằng đắt	Duy trì quán đầu tiên qua một kỳ thuê
+Vịnh Gió	Cảng, du lịch và trung tâm phân phối	Hoàn thành lô hàng liên vùng đúng hạn
+Hải Đảo	Đất hiếm, hàng tới theo chuyến	Duy trì tồn kho an toàn qua mùa mưa
+Thị trường quốc tế	Sở thích, bao bì và điều kiện giao khác nhau	Chọn đối tác phân phối và thử một sản phẩm bản địa hóa
+Ba đối thủ chính có chiến lược rõ ràng. Lá Nhanh mở quầy nhỏ ở nơi đông người, cạnh tranh bằng tốc độ. Vân Các săn các lô ngon và thu hút nghệ nhân. Bến Xanh sở hữu kho và xe, có thể vừa cạnh tranh vừa bán dịch vụ cho người chơi. Đối thủ bị giới hạn bởi vốn, nhân lực, sản lượng, tồn kho và thời gian vận chuyển. Người chơi có thể quan sát dấu hiệu họ sắp mở rộng.
+
+Sự kiện có chuẩn bị và hậu quả. Có thông báo dự báo, khoảng thời gian phản ứng, lựa chọn xử lý và báo cáo hậu quả. Tránh phạt ngẫu nhiên mà người chơi không có cách ứng phó.
+1. Mưa trước hội trà. Còn 6 giờ và hai đồi chưa hái. Điều người, thuê máy hoặc đổi lô dự thi.
+2. Đợt nóng đầu mùa. Nước giảm, trà trái cây bán chạy. Chia nước giữa vùng chè và vùng đào, mua thêm nguyên liệu hoặc điều chỉnh thực đơn.
+3. Đơn hàng đám cưới. Khách đặt quà gấp có tên riêng. Chọn tăng ca, thuê đóng hộp hoặc từ chối để giữ đơn cũ.
+4. Đường đèo sạt. Chuyển tuyến xa hơn, thuê kho tạm hoặc bán tại vùng trồng.
+5. Một lô trà bị phản ánh. Truy nguồn, khoanh vùng cửa hàng, thu hồi lô và đổi sản phẩm cho khách. Nếu hệ thống truy xuất tốt, những chi nhánh khác vẫn bán bình thường.
+6. Đối thủ mời mua cổ phần. So sánh cổ tức, quyền điều hành, nợ và khả năng mất nhà cung cấp.
+7. Tết ở Mây Ngàn. Đơn giỏ quà tăng, người làm muốn nghỉ. Đặt hàng bao bì sớm, dự trữ hoặc giới hạn số đơn.
+8. Ngày về làng. Khi đạt cột mốc tập đoàn, bà Hạnh mời pha lại ấm trà đầu tiên. Cảnh làng thay đổi theo những công trình người chơi và các hộ đã góp vốn.
+13. Hệ thống tiến triển và kết thúc mở
+Có kỹ năng cá nhân về canh tác, chế biến, cơ khí, giao thương, pha chế và lãnh đạo. Tăng kỹ năng qua việc làm có kết quả. Nghiên cứu cấp doanh nghiệp cần tiền, thời gian, nhân viên và mẫu thử. Công nghệ mở ra cách làm mới, ví dụ cảm biến cho phép tưới theo độ ẩm, phòng thử vị cho phép dự đoán khách hàng thích công thức nào.
+
+Tổ chức chiến dịch thành các danh hiệu. Mỗi danh hiệu phải kèm một thay đổi có thể thấy trong thế giới.
+Danh hiệu	Cột mốc gợi ý	Quyền mới
+Người hái chè	Bán gùi đầu tiên	Sổ thu chi và quầy vật tư
+Chủ vườn	Thu hoạch đủ 6 luống đầu tiên	Mua đất và đặt tên vườn
+Chủ trại	Hoàn thành 3 đơn đúng hẹn	Thuê người và lên lịch công việc
+Chủ xưởng	Tạo được 3 loại trà	Nhãn hiệu, thử vị và đơn bán sỉ
+Đầu mối thu mua	Ký hợp đồng với 5 hộ	Kho vùng và xe theo tuyến
+Chủ quán	Duy trì một quán có lãi 7 ngày liên tiếp	Sao chép mô hình quán và đào tạo quản lý
+Nhà sáng lập chuỗi	Có 10 điểm bán tại 3 vùng	Nhượng quyền và bếp trung tâm
+Chủ tịch tập đoàn	Điều hành 3 công ty con có hoạt động thật	Phân bổ vốn, liên doanh và mua cổ phần
+Xây một mục tiêu cuối mang tên Thống lĩnh F&B. Trong 4 quý liên tiếp, dẫn đầu theo doanh số bán ra cho khách cuối ở ít nhất 4 trong 6 ngành, hoạt động tại ít nhất 6 vùng, lợi nhuận hợp nhất dương mỗi quý và duy trì uy tín từ 85/100. Tính thị phần theo doanh số bán lẻ thực, không tính hai lần hàng nội bộ hoặc doanh số nhượng quyền. Bảng xếp hạng phải cho thấy khoảng cách với đối thủ.
+
+Thêm các con đường chiến thắng khác như nghệ nhân trà đạt giải ở mọi vùng, liên minh nông hộ có thu nhập ổn định hoặc tập đoàn tuần hoàn giảm lãng phí. Sau khi chiến thắng, cho chơi tiếp, mở kịch bản khó hơn và trở về làm việc ở vườn cũ. Mục tiêu dài hạn là hỗ trợ hàng trăm điểm bán, nhiều nhà máy và hàng nghìn người lao động sau khi đã đo hiệu năng.
+14. Giao diện và kiểm soát độ phức tạp
+- Ngoài đồng chỉ hiện giờ, thời tiết, tiền, gùi, dụng cụ, mục tiêu đang theo và gợi ý tương tác gần nhất. Khi nhìn vào luống, hiện độ ẩm, thời gian tới lứa và sản lượng dự kiến.
+- Khi bán hiện từng mặt hàng, lượng bán, đơn giá, thành tiền và số dư sau giao dịch. Cho nhập số lượng, bán hết mặt hàng hoặc hủy. Không tự bán hàng đã dành cho đơn.
+- Trong xưởng hiện sơ đồ máy, hàng chờ, thời gian còn lại, nguyên nhân dừng, sản lượng theo giờ và chi phí. Bấm vào một máy để đi tới hoặc xem mẻ đang làm.
+- Ở quán hiện hàng chờ, thời gian phục vụ, món sắp hết, doanh thu, giờ cao điểm và phản hồi của khách.
+- Tại trụ sở xếp cảnh báo theo thiệt hại dự kiến. Từ dòng “Quán Phố Bến sắp hết trà đen”, cho xem nguyên nhân, xe gần nhất và chi phí điều chuyển rồi xác nhận ngay.
+- Sổ cuối ngày trả lời bốn câu hỏi. Hôm nay kiếm được bao nhiêu? Tiền đã đi đâu? Việc gì làm mất nhiều thời gian nhất? Ngày mai có đơn nào dễ trễ?
+- Mỗi tính năng chỉ xuất hiện khi đã có nội dung để dùng. Giữ nút quay về vườn xuyên suốt game. Định dạng tiền theo tiếng Việt như 120.000 đ. Kiểm tra chữ có dấu ở cả độ phân giải 1280 × 720.
+15. Kiến trúc và độ tin cậy
+1. Tách dữ liệu cấu hình, trạng thái mô phỏng, hiển thị 3D và giao diện. Chỉ xây mô-đun đang cần. Tách định nghĩa giống, vật phẩm, máy, công thức, công trình và hợp đồng khỏi từng đối tượng cụ thể để có thể thêm nội dung bằng dữ liệu.
+2. Sử dụng một đồng hồ mô phỏng thống nhất cho tăng trưởng, lịch làm việc, máy, giao hàng và tiến độ đơn. Tạm dừng, lưu, tải và đổi vùng phải bảo toàn thời gian còn lại. Mặc định thoát game thì thế giới ngừng chạy.
+3. Mỗi lô hàng, máy, luống, nhân vật, đơn hàng và giao dịch có mã ổn định. Khi mua, bán, xây hoặc bắt đầu chế biến, kiểm tra toàn bộ điều kiện rồi mới thay đổi trạng thái cùng lúc. Bấm liên tục, chuyển cảnh hoặc tải lại không được tạo thêm tiền hay hàng.
+4. Khi cần mở nhiều vùng, mô phỏng chi tiết khu người chơi đang đứng. Các vùng xa cập nhật bằng lịch sự kiện, sản lượng và số liệu tổng hợp. Xe đang đi và hàng đã giao phải nhất quán khi chuyển qua lại giữa hai chế độ. Không cần dựng mô hình 3D cho từng người ở xa.
+5. Lưu thủ công, tự lưu cuối ngày và giữ ít nhất một bản dự phòng. Ghi phiên bản cấu trúc dữ liệu và quy tắc nâng cấp bản lưu cũ. Không ghi đè bản lưu tốt nếu bản mới lỗi. Khi thêm tính năng, cung cấp giá trị mặc định hợp lý cho bản lưu trước.
+6. Tạo kiểm thử riêng cho công thức kinh tế, giao dịch, thời gian, lưu tải và chuyển kho. Có thể dùng đồng hồ giả để tua nhanh nhiều ngày. Ghi lại hạt giống ngẫu nhiên cho các kịch bản cần tái hiện.
+7. Trước khi tuyên bố hỗ trợ quy mô lớn, đo thử 1, 10, 100 rồi 500 điểm bán, kèm thời gian cập nhật mô phỏng, bộ nhớ và sai lệch tồn kho. Ghi môi trường đã đo. Nếu chưa có điều kiện thử đồ họa, nêu rõ phần chỉ mới kiểm tra logic.
+8. Không thêm dịch vụ trực tuyến, đăng nhập, mua vật phẩm bằng tiền thật hay yêu cầu tài nguyên trả phí cho phiên bản chơi đơn. Dùng tài sản tự tạo hoặc có quyền sử dụng. Ghi nguồn và giấy phép nếu cần.
+16. Lộ trình phát triển theo bản chơi được
+Mỗi mốc kế thừa bản trước. Duy trì tệp tiến độ dự án ngắn gọn gồm cách chạy, phím điều khiển, phần đã có, kiểm thử đã chạy, hạn chế và việc tiếp theo. Không tạo nút giả cho các chức năng tương lai.
+Mốc 1 · Gùi chè đầu tiên
+Tạo cảnh 3D có nhân vật, camera, 6 luống, giếng, khoảnh đất mở rộng, chợ với bà Hạnh, điểm đặt công trình và ánh sáng buổi sớm. Hoàn thiện toàn bộ thông số ở mục 5, bao gồm cả hai lựa chọn đầu tư, mua đất, sổ thu chi, lưu và tải. Có thể dùng vị trí đặt sẵn cho công trình trước khi phát triển xây dựng tự do. Chưa cần NPC có kinh tế riêng, thời tiết phức tạp, nhiều vùng hay chuỗi quán.
+
+Điều kiện hoàn thành Mốc 1
+- Tạo game mới, đi từ nhà ra vườn, hái đủ 6 kg, thử hái thêm, xác nhận gùi đầy và luống thứ tư vẫn còn búp.
+- Bán một gùi nhận 60.000 đ, tổng tiền thành 100.000 đ. Bán gùi thứ hai có tổng 160.000 đ. Bấm bán lại khi gùi trống không phát sinh doanh thu.
+- Thử riêng hai hướng đầu tư từ cùng trạng thái 160.000 đ. Mua bộ tưới còn 40.000 đ, tự tưới đúng 3 luống trong phạm vi. Mua bộ sao sấy còn 60.000 đ. Kiểm tra không thể mua thêm công trình quá số dư.
+- Một luống đã hái và tưới đủ chỉ ra búp lại khi đủ 120 giây. Tưới liên tiếp không tạo thêm sản lượng. Tạm dừng 30 giây không làm thời gian mô phỏng chạy thêm.
+- Với nhánh sao sấy, mua máy rồi nạp 4 kg của vụ tiếp theo. Còn 48.000 đ tiền mặt. Sau 45 giây nhận 8 gói, bán hết có 128.000 đ nếu không giao dịch khác. Thử nhấn nhận lần hai và kiểm tra không tạo thêm hàng.
+- Lưu giữa mẻ sau 20 giây, tải lại còn khoảng 25 giây. Kiểm tra tiền, gùi, trạng thái luống, máy và công trình. Lặp lại khi máy đã xong mà chưa nhận thành phẩm.
+- Tích đủ 180.000 đ, mua đất, xác nhận xuất hiện 3 luống mới, tưới và thu được vụ đầu. Tải lại không được mua trùng.
+- Hoàn thành ít nhất hai chu kỳ thu hoạch liên tiếp mà không dùng lệnh gian lận. Nếu môi trường không mở được cảnh 3D, chạy kiểm thử mô phỏng và liệt kê rõ các thao tác cần kiểm tra trong trình biên tập.
+Mốc 2 · Mỗi đồi một vị
+Thêm giống, phương pháp hái, độ tươi, hạng chất lượng, thời tiết, lịch mùa, hộ dân đầu tiên và lịch thu mua. Mở đầu bằng 3 giống và 3 hộ có hành vi khác nhau, sau đó mở rộng theo bảng. Kiểm tra cùng giống nhưng thay cách hái sẽ thay đổi thời gian, sản lượng và hạng. Cùng một đề nghị mua phải có thể nhận phản hồi khác nhau từ hai hộ có nhu cầu khác nhau.
+Mốc 3 · Trang trại tự vận hành
+Thêm xây dựng tự do, mạng nước, đường, điện, kho, ca làm, tuyển dụng, đào tạo và phân việc. Kiểm tra người chơi có thể rời vườn một ngày, nhân viên vẫn tưới, hái, nhập kho, nhận lương đúng và báo nguyên nhân nếu công việc bị kẹt. Thử cắt một đoạn ống và nối lại.
+Mốc 4 · Xưởng trà và thương hiệu
+Tách công đoạn, máy, năng lượng, hao hụt, bảo trì, chất lượng, ghi công thức, đóng gói và đặt tên nhãn trà. Hoàn thiện ít nhất trà xanh, trà đen và ô long trước khi thêm dòng mới. Kiểm tra một lô từ lúc thu hoạch qua chế biến, tách gói cho hai khách và truy xuất ngược về vườn.
+Mốc 5 · Mạng lưới sản xuất
+Thêm hợp đồng hai chiều, gia công, nhiều nông trại, nhiều nhà máy, xe, giao hàng, giá động, cạnh tranh thu mua, bản đồ vùng và quản lý từ xa. Chạy thử đơn 300 gói ở mục 10. So sánh hai phương án tự làm và thuê ngoài. Đảm bảo xe giao trễ không làm hàng tự xuất hiện ở đích.
+Mốc 6 · Quán trà đầu tiên
+Thêm mặt bằng, trang trí, pha chế trực tiếp, khách xếp hàng, công thức, giá bán, nhân viên, đánh giá và báo cáo hòa vốn. Thử bán đúng 60 ly ở điều kiện ví dụ mục 11 với đủ hàng. Đối chiếu từng nguyên liệu, doanh thu, biến phí và chi phí cố định.
+Mốc 7 · Chuỗi F&B
+Thêm cà phê, sữa, trái cây, bánh, nhà hàng, đồ uống đóng chai, bếp trung tâm, nhượng quyền, nhiều thương hiệu và đối thủ. Chạy ít nhất 10 điểm bán tại 3 vùng. Thử một sự cố lô hàng và xác minh chỉ đúng các chi nhánh nhận lô đó bị ảnh hưởng.
+Mốc 8 · Tập đoàn và thế giới mở rộng
+Thêm công ty con, hội đồng quản lý, phân bổ vốn, mua cổ phần, xuất khẩu, thị phần, chiến thắng dài hạn và chơi tiếp sau chiến thắng. Kiểm tra loại trừ doanh thu nội bộ, kết quả từng quý, khả năng chuyển quyền điều hành và hiệu năng thế giới lớn. Thêm chế độ chơi tự do và các kịch bản khởi đầu khác nhau sau khi chiến dịch ổn định.
+17. Lệnh dùng cho những lần làm việc tiếp theo
+Các câu trong phần này là mẫu để tôi gửi ở lượt sau. Không tự thực thi toàn bộ danh sách trong lần đầu.
+
+Tiếp tục phát triển
+Đọc bản mô tả và tiến độ dự án. Kiểm tra mốc hiện tại bằng bản chạy thật hoặc kiểm thử phù hợp. Sửa phần còn thiếu, sau đó thực hiện mốc kế tiếp chưa hoàn thành. Giữ nguyên bản lưu và tính năng cũ. Cập nhật hướng dẫn chạy và nêu rõ kết quả đã kiểm tra.
+
+Cải thiện cảm giác làm nông
+Chơi thử 15 phút đầu. Tập trung vào camera, cảm giác hái búp, tưới, bê gùi, cân hàng, vận hành máy và sự thay đổi của đồi chè. Tìm các đoạn phải chờ hoặc bấm quá nhiều. Sửa trực tiếp, không mở thêm ngành kinh doanh ở lượt này.
+
+Kiểm tra kinh tế
+Mô phỏng 30 ngày với ba cách chơi gồm bán lá tươi và mở đất, chế biến sớm, ưu tiên tự động hóa. Dùng cùng dữ liệu đầu vào và cùng chuỗi thời tiết. So sánh tiền mặt, tài sản, lãi, thời gian lao động thủ công, thời điểm hoàn vốn và nguy cơ hết tiền. Chỉ chỉnh thông số khi nêu được vấn đề và có kết quả trước sau. Phân biệt số đo với ước tính.
+
+Mở rộng quy mô
+Dùng dữ liệu thử để tăng dần số hộ, xưởng, xe và chi nhánh. Đo thời gian cập nhật, tìm khâu chậm nhất, tối ưu rồi chạy lại cùng tình huống. Đối chiếu tồn kho, tiền, đơn hàng và thời gian giao giữa mô phỏng xa và gần. Giữ nguyên cảm giác trực tiếp làm nông khi trở về Mây Ngàn.
+
+Đóng gói bản chơi thử
+Tạo bản chạy thử cho nền tảng dự án đang dùng nếu môi trường hỗ trợ. Thử tạo game mới, lưu, thoát, mở lại, tải game và hoàn thành một giao dịch. Ghi cách khởi động, phím điều khiển, lỗi đã biết và vị trí bản lưu. Nếu không có công cụ xuất bản, ghi chính xác bước nào còn thiếu và cung cấp dự án nguồn có thể mở được.
