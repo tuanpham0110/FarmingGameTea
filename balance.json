@@ -1,0 +1,10 @@
+{
+  "capital": 40000, "day_seconds": 1080, "start_minutes": 330,
+  "walk": 3.35, "run": 6.2,
+  "initial_rows": 6, "variety": "Mây Sớm", "yield_g": 2000,
+  "hold_seconds": 2, "grow_seconds": 120, "basket_g": 6000, "can": 3,
+  "fresh_per_kg": 10000, "pack_price": 10000, "pack_g": 100,
+  "sprinkler": {"price": 120000, "rows": [0, 1, 2]},
+  "dryer": {"price": 100000, "cost": 12000, "input_g": 4000, "output": 8, "seconds": 45},
+  "land": {"price": 180000, "rows": 3}
+}

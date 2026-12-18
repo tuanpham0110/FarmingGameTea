@@ -1,0 +1,15 @@
+{
+  "items":{
+    "store":["Kho tre",60000],"road":["Đường đất",2000],"pipe":["Ống nước",2000],
+    "valve":["Van",5000],"tank":["Bể nước",40000],"pump":["Bơm điện",70000],
+    "jet":["Béc tưới",8000],"panel":["Tủ điện",45000],"wire":["Dây điện",1000],"sign":["Biển trại",0]
+  },
+  "upgrade":90000,"capacity":[30000,90000],"road_bonus":1.2,
+  "tank_l":120,"fill":2,"liters":10,"spray":5,"jets":6,"watts":2,"power":3,
+  "workers":{
+    "Lan":{"role":"Hái chè","wage":24000,"speed":2.8,"carry":4000,"job":"pick","tint":"d9634b"},
+    "Sơn":{"role":"Chăm luống","wage":20000,"speed":2.5,"carry":4000,"job":"care","tint":"3a76a4"},
+    "Tâm":{"role":"Vận chuyển","wage":18000,"speed":3.3,"carry":6000,"job":"haul","tint":"b78c28"}
+  },
+  "shifts":{"Sáng":[0,390],"Chiều":[450,840],"Cả ngày":[0,840]}
+}
