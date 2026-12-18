@@ -1,0 +1,37 @@
+extends "res://tests/network_test.gd"
+
+func run():
+	setup()
+	fund()
+	put("tank",-10,0,3)
+	put("pipe",-9,0)
+	line(-11,0,-11,-1)
+	line(-10,-1,-9,-1)
+	put("pump",-11,-2,2)
+	put("pump",-9,-2,2)
+	put("panel",-12,-1)
+	put("wire",-12,-2)
+	line(-12,-3,-10,-3,"wire")
+	put("wire",-10,-2)
+	line(-12,-4,-10,-4,"wire")
+	line(-11,-3,-11,-8)
+	line(-10,-8,-7,-8)
+	put("jet",-7,-7,0,2)
+	line(-9,-3,-7,-3)
+	put("jet",-7,-3,0,1)
+	var tank = op.objects("tank")[0]
+	op.toggle(tank.id)
+	tank.liters = 120
+	op.objects("pump")[1].priority = 3
+	f.advance(0.25)
+	check(op.s.cycles.size()==1 and op.s.cycles.has(1) and op.Water.alerts(op).any(func(a):return "Chờ điện" in a.text),"priority on one loop")
+	f.advance(4.75)
+	check(op.s.waterings.has(1) and op.s.cycles.has(2),"queued pump")
+	f.advance(125)
+	for i in [1,2]: check(f.pick(i,2)=="ok","prepare next crop")
+	put("panel",-10,-5)
+	f.advance(0.25)
+	check(op.Water.draws(op).size()==2,"second source")
+	f.advance(4.75)
+	check(tank.liters==80 and op.s.waterings[1]==2 and op.s.waterings[2]==2,"parallel cycles")
+	finish()
