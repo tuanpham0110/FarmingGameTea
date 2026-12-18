@@ -1,0 +1,45 @@
+extends "res://tests/network_test.gd"
+func run():
+	setup()
+	base()
+	var store = op.objects("store")[0]
+	store.stock.append({"id":"Fixture","kind":"fresh","qty":29000,"origin":"MN","at":0.0,"by":"farmer"})
+	f.water(0)
+	for who in ["Lan","Sơn"]:
+		op.Crew.contract(op,who,"Cả ngày",[0],1,store.id,{"role":"pick","manual":false})
+	f.advance(140)
+	check(op.s.claims.size()==0 and f.d.rows[0].due==0 and op.stock(store)==29000,"wait for space")
+	check(op.transfer(store.id,"Fixture",1000,false)=="ok","withdraw")
+	f.advance(0.5)
+	check(op.s.claims.size()==1 and op.space(store)==0 and f.pick(0,2)!="ok","one claim")
+	check(op.dismantle(store.id)!="ok","delivery reserved")
+	f.advance(30)
+	check(op.stock(store)==30000 and op.s.receipts.size()==1 and op.s.staff.Lan.xp+op.s.staff["Sơn"].xp==2,"exactly once")
+	setup()
+	base()
+	store = op.objects("store")[0]
+	f.water(0)
+	for who in ["Lan","Sơn"]:
+		op.Crew.contract(op,who,"Cả ngày",[0],1,store.id,{"role":"pick","manual":false})
+	f.advance(120)
+	while f.d.time<140 and op.s.staff.Lan.job.get("progress",0)<0.5:
+		f.advance(0.25)
+	check(op.Crew.takeover(op,0),"handover")
+	check(f.pick(0,1.5)=="ok" and f.pick(0,2)!="ok","resume")
+	f.advance(30)
+	check(f.weight()==2000 and not op.inventory() and op.s.staff.Lan.xp==0,"no xp duplicate")
+	check(op.Crew.settle(op,op.s.shifts[0],true) and f.d.cash==70000 and op.held()==20000,"early full pay")
+	setup()
+	base()
+	store = op.objects("store")[0]
+	f.water(0)
+	op.Crew.contract(op,"Lan","Sáng",[0],1,store.id,{"repeat":true,"budget":24000,"manual":false})
+	f.advance(120.25)
+	check(op.dismantle(store.id)!="ok","empty reserved")
+	f.advance(300)
+	check(op.s.shifts.size()==2 and op.held()==12000 and op.s.shifts[1].start==1080,"next booking")
+	f.advance(1080)
+	f.next_day()
+	f.advance(400)
+	check(op.held()==0 and op.s.shifts.size()==2 and f.d.cash==70000,"budget exhausted")
+	finish()
